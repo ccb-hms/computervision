@@ -16,8 +16,8 @@ non-Docker use. It is git-ignored — never commit real tokens.
 | `DT_URL` | `env` / `.env` | `computervision.dentex.Dentex`, Dentex download notebooks | S3 URL of the Dentex quadrant-enumeration dataset tarball (mirrors the Zenodo release). |
 | `HF_TOKEN` | `env` / `.env` | Hugging Face Hub downloads (RT-DETR checkpoints, `transformers`, `accelerate`) | Hugging Face authentication token. |
 | `CLAUDE_CODE_OAUTH_TOKEN` | `env` / `.env` | Claude Code CLI, used interactively in `notebooks/detection/08_inference.ipynb` to compare model predictions against Claude's own bounding-box predictions | OAuth token for Claude Code. |
-| `HF_HOME` | set directly to `/app/data` in all Compose files | Hugging Face Hub cache | Keeps downloaded HF models/datasets under the mounted `./data` volume instead of the container's home directory. |
-| `TORCH_HOME` | set directly to `/app/data` in all Compose files | Torch Hub cache | Same idea, for `torch.hub` downloads. |
+| `HF_HOME` | set directly to `/app/data/model` in all Compose files; `${DATA_DIR:-./data}/model` in `env` / `.env` for local use | Hugging Face Hub cache | Keeps downloaded HF models/datasets in `$DATA_DIR/model` on the host, or in `./data/model` if `DATA_DIR` is not set, instead of the container's home directory. |
+| `TORCH_HOME` | set directly to `/app/data/model` in all Compose files; `${DATA_DIR:-./data}/model` in `env` / `.env` for local use | Torch Hub cache | Same idea, for `torch.hub` downloads. |
 
 ### Notes
 

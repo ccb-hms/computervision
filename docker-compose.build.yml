@@ -15,8 +15,8 @@ services:
       dockerfile: Dockerfile
     ipc: host
     environment:
-      - HF_HOME=/app/data
-      - TORCH_HOME=/app/data
+      - HF_HOME=/app/data/model
+      - TORCH_HOME=/app/data/model
       - DATA_DIR=/app/data
     env_file:
       - ./.env

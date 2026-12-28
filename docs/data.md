@@ -31,8 +31,7 @@ Compose volume mount) is the root for everything the pipelines download or produ
 | `data/computervision_data` | Processed dataframes/parquet files shared between notebook steps. |
 | `data/training_examples` | Sample batches saved for inspection (e.g. augmentation/dataloader checks). |
 | `data/output` | Model checkpoints, training logs, and evaluation outputs. |
-| `data/hub` | Hugging Face Hub cache (`HF_HOME`) — pretrained/fine-tuned model weights. |
-| `data/xet` | Cache used by the `xet`-backed Hugging Face Hub downloader. |
+| `data/model` | Hugging Face and Torch Hub caches (`HF_HOME`, `TORCH_HOME`) — pretrained/fine-tuned model weights, in `hub`, `xet` and `checkpoints` subdirectories. |
 
 ### The parquet convention
 

@@ -4,6 +4,8 @@ docker run \
   --gpus 1 \
   --ipc=host \
   -e DATA_DIR=/app/data \
+  -e HF_HOME=/app/data/model \
+  -e TORCH_HOME=/app/data/model \
   --env-file ./env \
   -p 8888:8888 \
   -v "$(pwd)":/app \

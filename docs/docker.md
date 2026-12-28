@@ -90,7 +90,8 @@ port 8888 (no TensorBoard port).
 
 ### Environment variables inside the container
 
-`HF_HOME`, `TORCH_HOME`, and `DATA_DIR` are all set to `/app/data` directly in the Compose files
-so Hugging Face caches, Torch Hub caches, and the pipelines' data directory all land under the
-mounted `./data` volume. See [environment-variables.md](./environment-variables.md) for the
+`DATA_DIR` is set to `/app/data` and `HF_HOME` and `TORCH_HOME` are set to `/app/data/model`
+directly in the Compose files. `/app/data` is the mounted data volume: `$DATA_DIR` from `.env` on
+the host, or `./data` in the repository if `DATA_DIR` is not set. Model weights downloaded by
+Hugging Face and PyTorch therefore land in `$DATA_DIR/model` or `./data/model` on the host. See [environment-variables.md](./environment-variables.md) for the
 remaining variables loaded from `.env`.

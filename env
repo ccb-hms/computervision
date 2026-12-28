@@ -1,5 +1,11 @@
-# Location for the data if not using Docker
+# Location for the data. If DATA_DIR is not set (delete or comment out the line),
+# the ./data directory of the repository is used.
 DATA_DIR=/home/andreas/data/cv_data
+# Model weights (Hugging Face and PyTorch hub caches) go into $DATA_DIR/model,
+# or into ./data/model if DATA_DIR is not set. Inside Docker, the Compose files
+# override both with /app/data/model, which is the same directory on the host.
+HF_HOME=${DATA_DIR:-./data}/model
+TORCH_HOME=${DATA_DIR:-./data}/model
 CL_URL=https://dsets.s3.us-east-1.amazonaws.com/classification_datasets/dataset_dental_roboflow.tar.gz
 DT_URL=https://dsets.s3.amazonaws.com/dentex/dentex-quadrant-enumeration.tar.gz
 HF_TOKEN=hf_token

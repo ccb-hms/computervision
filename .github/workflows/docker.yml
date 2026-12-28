@@ -94,8 +94,8 @@ jobs:
         docker run --rm \
           --ipc=host \
           --env-file .env \
-          -e HF_HOME=/app/data \
-          -e TORCH_HOME=/app/data \
+          -e HF_HOME=/app/data/model \
+          -e TORCH_HOME=/app/data/model \
           -e DATA_DIR=/app/data \
           -v "${{ github.workspace }}:/app" \
           -v "${{ github.workspace }}/data:/app/data" \

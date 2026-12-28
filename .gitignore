@@ -14,4 +14,7 @@ wheels/
 .env
 
 # Data sets and project outputs
-data/
+data/*
+!data/model/
+data/model/*
+!data/model/.gitkeep

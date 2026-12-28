@@ -1,6 +1,6 @@
 services:
   app:
-    image: computervision:0.0.1
+    image: ghcr.io/ccb-hms/computervision:latest
     container_name: computervision
     deploy:
       resources:

@@ -1,4 +1,4 @@
-FROM python:3.12.13-slim
+FROM python:3.13-slim
 
 # Install UV
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
@@ -14,7 +14,7 @@ ENV \
     UV_SYSTEM_PYTHON=true \
     UV_PYTHON_DOWNLOADS=never \
     UV_PYTHON_PREFERENCE=only-system \
-    UV_PYTHON=3.12 \
+    UV_PYTHON=3.13 \
     UV_LINK_MODE=copy \
     UV_PROJECT_ENVIRONMENT=/usr/local
 

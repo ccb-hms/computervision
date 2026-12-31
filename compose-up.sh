@@ -40,5 +40,6 @@ if [[ ${use_gpu} -eq 1 ]]; then
   "${DC[@]}" -f docker-compose.yml -f docker-compose.gpu.yml up --remove-orphans
 else
   echo "ℹ️  No usable NVIDIA runtime found. Starting CPU-only..."
-  "${DC[@]}" -f docker-compose.yml up  --remove-orphans
+  # docker-compose.yml reserves an NVIDIA GPU, so use the CPU-only file instead
+  "${DC[@]}" -f docker-compose.cpu.yml up --remove-orphans
 fi

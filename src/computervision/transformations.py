@@ -72,7 +72,9 @@ class AugmentationTransform:
         elif name == 'val':
 
             crop_transforms = [alb.NoOp(p=1)]
-            image_transforms = [alb.AutoContrast(p=1), alb.CLAHE(p=1)]
+            # Fixed clip limit: the default clip_range=(1, 4) draws a random value for each image,
+            # which makes the evaluation depend on the state of the random number generator.
+            image_transforms = [alb.AutoContrast(p=1), alb.CLAHE(clip_range=(2.0, 2.0), p=1)]
 
             transforms = crop_transforms + image_transforms
 

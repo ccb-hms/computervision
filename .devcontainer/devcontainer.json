@@ -14,7 +14,10 @@
 	},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [],
+	// Only forward JupyterLab and TensorBoard; ignore auto-detected ports
+	// (Jupyter kernel ZMQ sockets, VS Code server internals, etc.).
+	"forwardPorts": [8888, 6006],
+	"otherPortsAttributes": { "onAutoForward": "ignore" },
 
 	// Use 'postCreateCommand' to run commands after the container is created.
 	// "postCreateCommand": "pip3 install --user -r requirements.txt",
@@ -23,6 +26,8 @@
 	"customizations": {
 		"vscode": {
 			"extensions": [
+				"ms-python.python",
+				"ms-toolsai.jupyter",
 				"ms-python.vscode-pylance"
 			]
 		}

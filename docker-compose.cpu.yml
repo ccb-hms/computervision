@@ -10,8 +10,21 @@ services:
     env_file:
       - ./.env
     ports:
-      - "8888:8888"
-      - "6006:6006"
+      - "127.0.0.1:8888:8888"
     volumes:
       - .:/app
       - ${DATA_DIR:-./data}:/app/data
+
+  # TensorBoard GUI at http://localhost:6006. Reads the event files that the
+  # training runs in the app service write below /app/data/model, which is
+  # $DATA_DIR/model on the host (./data/model if DATA_DIR is not set in ./.env).
+  # There is no official TensorBoard image, so this service runs the TensorBoard
+  # that is installed in the project image.
+  tensorboard:
+    image: ghcr.io/ccb-hms/computervision:latest
+    container_name: computervision-tensorboard
+    command: tensorboard --logdir /app/data/model --host 0.0.0.0 --port 6006
+    ports:
+      - "127.0.0.1:6006:6006"
+    volumes:
+      - ${DATA_DIR:-./data}/model:/app/data/model:ro

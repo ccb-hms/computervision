@@ -23,8 +23,24 @@
 	// "postCreateCommand": "pip3 install --user -r requirements.txt",
 
 	// Configure tool-specific properties.
+	// Container paths for VS Code processes (terminals, Jupyter kernels).
+	// Same values as the 'environment' section of the Compose file.
+	"remoteEnv": {
+		"HF_HOME": "/app/data/model",
+		"TORCH_HOME": "/app/data/model",
+		"DATA_DIR": "/app/data"
+	},
+
 	"customizations": {
 		"vscode": {
+			"settings": {
+				// The repository .env holds host paths for DATA_DIR, HF_HOME and
+				// TORCH_HOME. The Python and Jupyter extensions would load it into
+				// every kernel and override the container values, so point them at
+				// a file that does not exist. The other .env variables still reach
+				// the container through 'env_file' in the Compose file.
+				"python.envFile": "${workspaceFolder}/.devcontainer/.env.none"
+			},
 			"extensions": [
 				"ms-python.python",
 				"ms-toolsai.jupyter",

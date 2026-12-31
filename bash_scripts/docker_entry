@@ -8,6 +8,3 @@ jupyter lab --ip=0.0.0.0 --allow-root --port=8888 \
 	--notebook-dir=/app \
 	--ServerApp.token='' \
 	--ServerApp.password=''
-
-# TensorBoard
-# tensorboard --port=6006 --logdir=$DATA/model

@@ -3,7 +3,7 @@ docker run \
 	--name computervision \
 	--gpus '"device=0"' \
 	--ipc=host \
-	--env-file env \
+	--env-file .env \
 	-v .:/app \
 	-p 7487:8888 \
 	ghcr.io/ccb-hms/computervision

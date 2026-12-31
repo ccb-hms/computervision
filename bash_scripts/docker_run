@@ -6,8 +6,8 @@ docker run \
   -e DATA_DIR=/app/data \
   -e HF_HOME=/app/data/model \
   -e TORCH_HOME=/app/data/model \
-  --env-file ./env \
-  -p 8888:8888 \
+  --env-file ./.env \
+  -p 127.0.0.1:8888:8888 \
   -v "$(pwd)":/app \
   -v "$(pwd)/data":/app/data \
   ghcr.io/ccb-hms/computervision:latest

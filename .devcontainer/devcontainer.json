@@ -14,9 +14,10 @@
 	},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// Only forward JupyterLab and TensorBoard; ignore auto-detected ports
+	// Only forward JupyterLab and TensorBoard (which runs in its own Compose
+	// service, hence "tensorboard:6006"); ignore auto-detected ports
 	// (Jupyter kernel ZMQ sockets, VS Code server internals, etc.).
-	"forwardPorts": [8888, 6006],
+	"forwardPorts": [8888, "tensorboard:6006"],
 	"otherPortsAttributes": { "onAutoForward": "ignore" },
 
 	// Use 'postCreateCommand' to run commands after the container is created.

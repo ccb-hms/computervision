@@ -213,7 +213,9 @@ class DETRansform:
         transformed = transformation(image=image, bboxes=bbox_array, **labels)
 
         # Create the output
-        output = {'image': transformed['image'], 'bboxes': list(transformed['bboxes'].astype(int))}
+        # Flips return views with negative strides, which torch.from_numpy() rejects
+        output = {'image': np.ascontiguousarray(transformed['image']),
+                  'bboxes': list(transformed['bboxes'].astype(int))}
         output.update({field: transformed[field] for field in self.bbox_format.get('label_fields')})
 
         return output

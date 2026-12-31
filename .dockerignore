@@ -1,0 +1,7 @@
+# Keep the build context small and keep secrets out of it.
+# Python virtual environment
+.venv
+# Data sets and model checkpoints (mounted at runtime, never copied into the image)
+data/
+# Local environment file with tokens
+.env

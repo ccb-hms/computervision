@@ -4,7 +4,7 @@ The most convenient way to get started with this repository is to run the
 code examples in a [Docker](https://docs.docker.com/) container.
 
 The `Dockerfile` and Compose files included in the repository build a reproducible Python
-development environment for computer vision experimentation: Python 3.12 (via
+development environment for computer vision experimentation: Python 3.13 (via
 [`uv`](https://docs.astral.sh/uv/)), PyTorch, Hugging Face `transformers`/`accelerate`,
 Detectron2, and a Jupyter Lab server — well suited for training and evaluating custom models.
 See [docker.md](./docker.md) for the full reference on all Compose files and scripts; this page

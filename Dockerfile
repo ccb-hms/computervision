@@ -1,7 +1,7 @@
 FROM python:3.13-slim
 
-# Install UV
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+# Install UV (pinned; bump the tag to upgrade)
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 ENV \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -18,9 +18,8 @@ ENV \
     UV_LINK_MODE=copy \
     UV_PROJECT_ENVIRONMENT=/usr/local
 
-# Ports for jupyter and tensorboard
+# Port for jupyter
 EXPOSE 8888
-EXPOSE 6006
 
 WORKDIR /app
 
@@ -35,14 +34,17 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-install-project
 
 # Install the project
-COPY src/computervision/__init__.py src/computervision
+COPY src/computervision/__init__.py src/computervision/
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen
 
 RUN python -c "from accelerate.utils import write_basic_config; write_basic_config(mixed_precision='fp16')"
 
-# Detectron2 library
-RUN python -m pip install --no-build-isolation "git+https://github.com/facebookresearch/detectron2.git"
+# Detectron2 library (not on PyPI and without recent release tags, so pinned to a commit;
+# change DETECTRON2_COMMIT to upgrade)
+ARG DETECTRON2_COMMIT=8b61e102e7708427e039ecd9691bf159f4d34e5d
+RUN python -m pip install --no-build-isolation \
+    "git+https://github.com/facebookresearch/detectron2.git@${DETECTRON2_COMMIT}"
 
 # Link the image automatically to the repository on GitHub
 LABEL org.opencontainers.image.source=https://github.com/ccb-hms/computervision
